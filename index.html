@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Todo App</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header class="header">
+        <a
+          href="https://huggingface.co/spaces/akhaliq/anycoder"
+          target="_blank"
+          class="logo"
+        >
+          <i class="fas fa-check-double"></i>
+          <h1>Todo App</h1>
+        </a>
+        <button class="theme-toggle" id="themeToggle" title="Toggle Theme">
+          <i class="fas fa-moon"></i>
+        </button>
+      </header>
+
+      <div class="stats">
+        <div class="stat-card">
+          <div class="stat-number" id="totalTodos">0</div>
+          <div class="stat-label">Total Tasks</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number" id="completedTodos">0</div>
+          <div class="stat-label">Completed</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number" id="pendingTodos">0</div>
+          <div class="stat-label">Pending</div>
+        </div>
+      </div>
+
+      <div class="progress-container">
+        <div class="progress-header">
+          <span class="progress-label">Progress</span>
+          <span class="progress-percent" id="progressPercent">0%</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+
+      <div class="add-todo">
+        <div class="input-group">
+          <input
+            type="text"
+            class="todo-input"
+            id="todoInput"
+            placeholder="What needs to be done?"
+          />
+          <button class="add-btn" id="addBtn">
+            <i class="fas fa-plus"></i>
+            Add Task
+          </button>
+        </div>
+      </div>
+
+      <div class="filters">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="active">Active</button>
+        <button class="filter-btn" data-filter="completed">Completed</button>
+      </div>
+
+      <ul class="todo-list" id="todoList">
+        <!-- Todo items will be rendered here -->
+      </ul>
+
+      <!-- Clear Completed -->
+      <div
+        class="clear-completed"
+        id="clearCompletedSection"
+        style="display: none"
+      >
+        <button class="clear-btn" id="clearCompleted">
+          <i class="fas fa-trash-alt"></i>
+          Clear Completed
+        </button>
+      </div>
+    </div>
+
+    <!-- Edit Modal -->
+    <div class="modal-overlay" id="editModal">
+      <div class="modal">
+        <h2>Edit Task</h2>
+        <input
+          type="text"
+          class="modal-input"
+          id="editInput"
+          placeholder="Edit your task..."
+        />
+        <div class="modal-buttons">
+          <button class="modal-btn cancel" id="cancelEdit">Cancel</button>
+          <button class="modal-btn save" id="saveEdit">Save Changes</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast">
+      <i class="fas fa-check-circle"></i>
+      <span id="toastMessage">Task added successfully!</span>
+    </div>
+
+    <script src="todo.js"></script>
+  </body>
+</html>
